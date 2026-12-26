@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-PHP_VERSIONS=("8.1.34" "8.2.30" "8.3.29" "8.4.16" "8.5.0")
+PHP_VERSIONS=("8.1.34" "8.2.30" "8.3.29" "8.4.16" "8.5.14", "8.6.1")
 
 #### NOTE: Tags with "v" prefixes behave weirdly in the GitHub API. They'll be stripped in some places but not others.
 #### Use commit hashes to avoid this.
@@ -29,12 +29,12 @@ EXT_LEVELDB_VERSION="88071eb1b1eae96af043229104b9d813f7cbe40c" #release not tagg
 EXT_CHUNKUTILS2_VERSION="0.3.5"
 EXT_XDEBUG_VERSION="3.5.0"
 EXT_IGBINARY_VERSION="3.2.16"
-EXT_CRYPTO_VERSION="999b3c7edbc7f8ca4fdeb0bb4bbae488ad0daf07" #release not tagged
+EXT_CRYPTO_VERSION="12cd1f383d5589b5a00245b9f691150b681e110c" #release not tagged
 EXT_RECURSIONGUARD_VERSION="0.1.0"
 EXT_LIBDEFLATE_VERSION="0.2.1"
 EXT_MORTON_VERSION="0.1.2"
 EXT_XXHASH_VERSION="0.2.0"
-EXT_ARRAYDEBUG_VERSION="0.2.1"
+EXT_ARRAYDEBUG_VERSION="0.2.2"
 EXT_ENCODING_VERSION="1.0.0"
 
 EXT_IGBINARY_VERSION_PHP85="3.2.17RC1"
@@ -303,6 +303,10 @@ fi
 PHP_VERSION_ID=$(php_version_id "$PHP_VERSION")
 write_out "opt" "Selected PHP $PHP_VERSION ($PHP_VERSION_ID)"
 
+HAVE_WITH_PIC=""
+if [ "$PHP_VERSION_ID" -lt 80600 ]; then
+    HAVE_WITH_PIC="--with-pic"
+fi
 if [ $PHP_VERSION_ID -ge 80500 ]; then
   EXT_IGBINARY_VERSION="$EXT_IGBINARY_VERSION_PHP85"
 fi
@@ -1147,7 +1151,7 @@ get_github_extension "morton" "$EXT_MORTON_VERSION" "pmmp" "ext-morton"
 
 get_github_extension "xxhash" "$EXT_XXHASH_VERSION" "pmmp" "ext-xxhash"
 
-get_github_extension "arraydebug" "$EXT_ARRAYDEBUG_VERSION" "pmmp" "ext-arraydebug"
+get_github_extension "arraydebug" "$EXT_ARRAYDEBUG_VERSION" "XiGuaM" "ext-arraydebug"
 
 get_github_extension "encoding" "$EXT_ENCODING_VERSION" "pmmp" "ext-encoding"
 
@@ -1291,7 +1295,7 @@ $HAS_DEBUG \
 --without-iconv \
 --with-pdo-sqlite \
 --with-pdo-mysql \
---with-pic \
+"$HAVE_WITH_PIC" \
 --enable-phar \
 --enable-ctype \
 --enable-sockets \

@@ -1,4 +1,5 @@
 bin/
+download_cache/
 install_data/
 install.log
 temp_data/
